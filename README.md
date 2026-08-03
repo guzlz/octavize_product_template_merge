@@ -4,6 +4,22 @@ Module Odoo 19 (Community) ajoutant un wizard de fusion de fiches
 produits (`product.template`), accessible depuis le menu contextuel
 "Actions" des vues liste/formulaire produit.
 
+## Pourquoi ce module
+
+Sur un catalogue produit alimenté par plusieurs personnes ou par des
+imports successifs (migration, connecteur e-commerce, saisie
+manuelle), il est fréquent de se retrouver avec plusieurs fiches
+produit en double pour le même article — chacune avec sa propre
+nomenclature (BOM), ce qui fragmente les données de fabrication et
+complique le suivi des coûts. Odoo n'a pas d'outil natif pour fusionner
+des fiches produit comme il en existe un pour les contacts.
+
+Ce module comble ce manque côté nomenclatures : il permet de fusionner
+des doublons de produits en réaffectant proprement leurs
+nomenclatures MRP vers une fiche produit unique, plutôt que de devoir
+le faire à la main enregistrement par enregistrement — utile en sortie
+de dédoublonnage catalogue ou après une migration de données produit.
+
 ## Aperçu
 
 _Captures d'écran à venir._
