@@ -4,7 +4,11 @@ Module Odoo 19 (Community) ajoutant un wizard de fusion de fiches
 produits (`product.template`), accessible depuis le menu contextuel
 "Actions" des vues liste/formulaire produit.
 
-## Description
+## Aperçu
+
+_Captures d'écran à venir._
+
+## Ce que fait le module
 
 `product.template` reçoit un champ `merged_into_id` (traçabilité pure,
 non affiché dans les vues) pointant, pour un produit archivé, vers le
@@ -18,11 +22,15 @@ template ou par variante), les réaffecte au produit de destination
 pas au template de destination), puis archive les produits sources
 (`active = False`) et renseigne `merged_into_id`.
 
+## Impact sur l'instance
+
 **Seules les nomenclatures MRP sont transférées** — aucune autre
 donnée liée (ventes, achats, mouvements de stock, factures) n'est
-fusionnée ou redirigée.
+fusionnée ou redirigée. Les produits sources sont archivés (pas
+supprimés) à l'issue de la fusion — opération jugée sensible en
+pratique, sans fonction d'annulation.
 
-## Prérequis techniques
+## Plateforme et prérequis d'installation
 
 - Odoo 19.0, modules Community `product` et `mrp` (obligatoire : toute
   la logique de transfert repose sur `mrp.bom`).
@@ -37,16 +45,14 @@ fusionnée ou redirigée.
   que les nomenclatures (commandes de vente/achat passées, mouvements
   de stock, factures, historique) continuent de pointer vers les
   produits archivés.
-- Les produits sources sont **archivés, pas supprimés** — ils restent
-  visibles avec le filtre "Archivé" et peuvent apparaître comme
-  références inactives ailleurs dans Odoo.
+- Les produits sources restent visibles avec le filtre "Archivé" et
+  peuvent apparaître comme références inactives ailleurs dans Odoo.
 - Aucune exploitation UI du champ `merged_into_id` (pas de smart
   button ni de redirection automatique vers la destination).
 - Aucune vérification de compatibilité entre produits fusionnés (même
   catégorie, unité de mesure, attributs) avant la fusion des BOM.
-- Opération jugée sensible/irréversible en pratique (pas de fonction
-  d'annulation), ouverte à tout utilisateur interne standard — à
-  restreindre par groupe si besoin en production.
+- Ouvert à tout utilisateur interne standard — à restreindre par
+  groupe si besoin en production.
 
 ## Réutilisation
 
